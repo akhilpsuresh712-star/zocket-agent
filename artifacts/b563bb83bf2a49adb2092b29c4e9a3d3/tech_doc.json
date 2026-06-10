@@ -1,0 +1,30 @@
+{
+  "affected_files": [
+    "zerver/lib/outgoing_webhook.py",
+    "zerver/tests/test_outgoing_webhook_system.py",
+    "zerver/webhooks/slack/fixtures/message_with_formatted_texts.json"
+  ],
+  "approach": "Modify the outgoing webhook format in zerver/lib/outgoing_webhook.py to separate command and text fields for Slack compatibility, and update tests in zerver/tests/test_outgoing_webhook_system.py to verify the new format.",
+  "risks": [
+    "Incorrect parsing of Slack messages",
+    "Incompatibility with existing integrations",
+    "Insufficient test coverage"
+  ],
+  "task_breakdown": [
+    {
+      "description": "Update outgoing webhook format to separate command and text fields",
+      "file_path": "zerver/lib/outgoing_webhook.py",
+      "change_type": "modify"
+    },
+    {
+      "description": "Add tests to verify new outgoing webhook format",
+      "file_path": "zerver/tests/test_outgoing_webhook_system.py",
+      "change_type": "modify"
+    },
+    {
+      "description": "Update test fixture to reflect new outgoing webhook format",
+      "file_path": "zerver/webhooks/slack/fixtures/message_with_formatted_texts.json",
+      "change_type": "modify"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+diff --git a/zerver/lib/outgoing_webhook.py b/zerver/lib/outgoing_webhook.py
+index 4d480d1..85d6db4 100644
+--- a/zerver/lib/outgoing_webhook.py
++++ b/zerver/lib/outgoing_webhook.py
+@@ -120,19 +120,6 @@ class SlackOutgoingWebhookService(OutgoingWebhookServiceInterface):
+ 
+         # https://api.slack.com/legacy/custom-integrations/outgoing-webhooks#legacy-info__post-data
+         # documents the Slack outgoing webhook format:
+-        #
+-        # token=XXXXXXXXXXXXXXXXXX
+-        # team_id=T0001
+-        # team_domain=example
+-        # channel_id=C2147483705
+-        # channel_name=test
+-        # thread_ts=1504640714.003543
+-        # timestamp=1504640775.000005
+-        # user_id=U2147483697
+-        # user_name=Steve
+-        # text=googlebot: What is the air-speed velocity of an unladen swallow?
+-        # trigger_word=googlebot:
+-
+         request_data = [
+             ("token", self.token),
+             ("team_id", f"T{realm.id}"),
+@@ -143,7 +130,8 @@ class SlackOutgoingWebhookService(OutgoingWebhookServiceInterface):
+             ("timestamp", event["message"]["timestamp"]),
+             ("user_id", f"U{event['message']['sender_id']}"),
+             ("user_name", event["message"]["sender_full_name"]),
+-            ("text", event["command"]),
++            ("command", event["command"]),
++            ("text", event["message"]["content"]),
+             ("trigger_word", event["trigger"]),
+             ("service_id", event["user_profile_id"]),
+         ]

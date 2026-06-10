@@ -1,0 +1,9 @@
+Zulip outgoing webhook issue #19589:
+Separate `command` and `text` field for slack-compatible outgoing webhook.
+
+Current behavior puts the entire message, including the bot mention, in the
+`text` field of the outgoing POST. Slack itself puts the slash command in a
+separate `command` field and only the remaining message body in `text`.
+
+For better compatibility, if a message starts with a bot mention, separate that
+mention into a `command` field and put the rest of the message in `text`.

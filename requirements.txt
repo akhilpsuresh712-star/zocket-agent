@@ -1,0 +1,6 @@
+langchain
+langchain-groq
+langgraph
+langsmith
+pydantic>=2.0
+python-dotenv

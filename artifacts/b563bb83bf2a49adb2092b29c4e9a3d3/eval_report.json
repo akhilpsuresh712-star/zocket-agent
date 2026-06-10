@@ -1,0 +1,138 @@
+{
+  "run_id": "b563bb83bf2a49adb2092b29c4e9a3d3",
+  "score": 175,
+  "max_score": 175,
+  "grade": "excellent",
+  "checks": [
+    {
+      "name": "pipeline status is valid",
+      "status": "pass",
+      "score": 5,
+      "max_score": 5,
+      "details": "status=validated, error=None"
+    },
+    {
+      "name": "prd is actionable",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "problem=True, scope=True, acceptance_criteria=3"
+    },
+    {
+      "name": "tech doc paths exist",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "all affected files exist"
+    },
+    {
+      "name": "dev result has patch and tests",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "patch=True, test_commands=1"
+    },
+    {
+      "name": "patch has git diff format",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "patch starts with diff --git headers"
+    },
+    {
+      "name": "files_changed match diff",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "every files_changed entry appears in the diff"
+    },
+    {
+      "name": "patch touches selected source symbols",
+      "status": "pass",
+      "score": 15,
+      "max_score": 15,
+      "details": "patch modifies the selected source symbol target"
+    },
+    {
+      "name": "required payload fields present",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "required payload fields emitted as keys: ['command', 'text']"
+    },
+    {
+      "name": "request terms reflected",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "matched 7/24 extracted terms: ['outgoing', 'webhook', 'command', 'text', 'post', 'slack', 'format']"
+    },
+    {
+      "name": "test plan present",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "test_commands=1, changed_test_file=False"
+    },
+    {
+      "name": "source python files have code changes",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "changed source Python files include executable code changes"
+    },
+    {
+      "name": "patch applies cleanly",
+      "status": "pass",
+      "score": 15,
+      "max_score": 15,
+      "details": "git apply --check passed"
+    },
+    {
+      "name": "python added names are defined",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "no undefined added Python names detected"
+    },
+    {
+      "name": "python tuple literals are not called",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "no tuple literal call expressions detected"
+    },
+    {
+      "name": "python logging format args match",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "changed Python logging calls have matching placeholder counts"
+    },
+    {
+      "name": "markdown headings are not duplicated",
+      "status": "pass",
+      "score": 10,
+      "max_score": 10,
+      "details": "no duplicate markdown headings introduced"
+    },
+    {
+      "name": "target repo not mutated",
+      "status": "pass",
+      "score": 5,
+      "max_score": 5,
+      "details": "target checkout is clean"
+    },
+    {
+      "name": "model usage log recovered",
+      "status": "pass",
+      "score": 5,
+      "max_score": 5,
+      "details": "local usage log exists with no model errors/fallbacks"
+    }
+  ],
+  "notes": [
+    "This evaluator is repository-agnostic and checks artifact quality, patch applicability, tests, model visibility, and non-mutation.",
+    "It does not replace the target repository's own test suite; run the generated test command for runtime proof."
+  ]
+}

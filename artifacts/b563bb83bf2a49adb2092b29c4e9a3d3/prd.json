@@ -1,0 +1,14 @@
+{
+  "problem": "Incompatible outgoing webhook format for Slack",
+  "scope": "Separate command and text fields for Slack-compatible outgoing webhook",
+  "acceptance_criteria": [
+    "Outgoing webhook format is compatible with Slack",
+    "Bot mention is separated into command field",
+    "Remaining message body is in text field"
+  ],
+  "out_of_scope": [
+    "Incoming webhook format",
+    "Webhook authentication"
+  ],
+  "affected_subsystem": "zulip outgoing webhook slack command text"
+}
